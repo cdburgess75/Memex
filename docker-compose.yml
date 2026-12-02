@@ -1,11 +1,11 @@
 # The one place the Keycloak version is set. Pinned to an exact release so every box
 # runs the same build; keycloak-predump reads the same value to know what is starting.
-x-keycloak-image: &keycloak_image quay.io/keycloak/keycloak:26.8.1
+x-keycloak-image: &keycloak_image quay.io/keycloak/keycloak:26.8.2
 
 services:
 
   postgres:
-    image: postgres:16.15-alpine3.24
+    image: postgres:16.16-alpine3.24
     restart: unless-stopped
     environment:
       POSTGRES_DB: memex
@@ -26,7 +26,7 @@ services:
   # newer than the one that last wrote it (scripts/keycloak-predump.sh). If the dump
   # fails, Keycloak does not start and its database stays as it was.
   keycloak-predump:
-    image: postgres:16.15-alpine3.24
+    image: postgres:16.16-alpine3.24
     restart: "no"
     entrypoint: ["/bin/sh", "/predump.sh"]
     environment:
